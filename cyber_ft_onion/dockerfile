@@ -1,0 +1,26 @@
+FROM debian:stable
+
+RUN apt-get update && \
+    apt-get install -y nginx tor openssh-server && \
+    apt-get clean
+
+# Copiar la página web
+COPY index.html /var/www/html/index.html
+
+# Copiar configuración de Nginx
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Copiar configuración de SSH
+COPY sshd_config /etc/ssh/sshd_config
+
+# Copiar configuración de Tor
+COPY torrc /etc/tor/torrc
+
+RUN mkdir -p /var/lib/tor/hidden_service
+RUN chown -R debian-tor:debian-tor /var/lib/tor/hidden_service
+RUN chmod 700 /var/lib/tor/hidden_service
+RUN mkdir -p /var/run/sshd
+RUN useradd -m user && echo "user:password" | chpasswd
+RUN chmod 700 /home/user/.ssh || true
+
+CMD ["sh", "-c", "su -s /bin/sh debian-tor -c 'tor -f /etc/tor/torrc' & nginx & /usr/sbin/sshd -D"]

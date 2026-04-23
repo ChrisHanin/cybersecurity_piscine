@@ -1,0 +1,36 @@
+services:
+  container1:
+    build: .
+    container_name: inquisitor-container1
+    networks:
+      - inquisitor-net
+    command: sh -c "vsftpd & sleep infinity"
+    stdin_open: true
+    tty: true
+
+  container2:
+    build: .
+    container_name: inquisitor-container2
+    networks:
+      - inquisitor-net
+    command: sh -c "vsftpd & sleep infinity"
+    stdin_open: true
+    tty: true
+
+  container3:
+    build: .
+    container_name: inquisitor-container3
+    networks:
+      - inquisitor-net
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.ip_forward=1
+    command: sh -c "vsftpd & sleep infinity"
+    stdin_open: true
+    tty: true
+
+networks:
+  inquisitor-net:
+    name: inquisitor-net
+    driver: bridge

@@ -1,0 +1,31 @@
+version: '3'
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    ports:
+      - "8080:80"
+
+  sqlite_app:
+    build: ./sqlite_target
+    ports:
+      - "5000:5000"
+
+  postgres_db:
+    build: 
+      context: ./postgres_target
+      dockerfile: Dockerfile.db
+    container_name: postgres_db
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+
+  postgres_app:
+    build: ./postgres_target
+    container_name: postgres_app
+    ports:
+      - "5001:5001"
+    depends_on:
+      - postgres_db

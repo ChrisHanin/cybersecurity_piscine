@@ -1,0 +1,2 @@
+# Dependencias del proyecto
+# Nota: argparse es parte de la libreria estandar de Python, no se instala por pip.

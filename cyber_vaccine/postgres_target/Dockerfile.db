@@ -1,0 +1,9 @@
+FROM postgres:15
+
+# Copiamos el script al directorio de inicialización
+COPY init.sql /docker-entrypoint-initdb.d/
+
+# Forzamos los permisos correctos dentro de la imagen
+USER root
+RUN chmod 644 /docker-entrypoint-initdb.d/init.sql
+USER postgres
